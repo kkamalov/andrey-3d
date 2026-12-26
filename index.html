@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Andrey Norvin, 3D triathlete</title>
+<meta name="description" content="Turn a full-size 3D triathlete, watch him walk and run, and try four Kambarata Tri suits on him.">
+<meta property="og:title" content="Andrey Norvin, 3D triathlete">
+<meta property="og:description" content="Turn him, watch him walk and run, and try four Kambarata Tri suits.">
+<meta property="og:image" content="https://kkamalov.github.io/andrey-3d/preview.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600&family=Archivo:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#1b1d20;color:#f4f4f2;font:16px/1.45 Archivo,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline-offset:-3px}
+header{position:fixed;left:max(20px,3vw);top:max(18px,3vh);pointer-events:none;max-width:70vw}
+h1{margin:0;font:600 clamp(28px,4.4vw,48px)/1.05 Archivo,"Helvetica Neue",Arial,sans-serif;font-stretch:112%}
+header p{margin:8px 0 0;max-width:none;white-space:nowrap;color:#c9cbcc}
+body.day header,body.day header p{color:#17191c}
+nav{position:fixed;left:0;right:0;bottom:max(14px,2.2vh);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 10px;pointer-events:none}
+nav>div{display:flex;background:#0e0f11e6;border-radius:10px;padding:4px;pointer-events:auto}
+.break{flex-basis:100%;height:0;padding:0!important}
+button,select{min-height:44px;padding:0 15px;border:0;border-radius:7px;background:none;color:#e6e7e6;font:500 15px/1 Archivo,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+select{padding:0 10px;background:#0e0f11}select option{background:#17181a;color:#f4f4f2}
+button:hover,select:hover{background:#ffffff1c}button[aria-pressed=true]{background:#ffd62e;color:#17181a}button[aria-busy=true]{opacity:.65}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #fff}
+#note{position:fixed;left:0;right:0;bottom:130px;text-align:center;pointer-events:none}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:#1b1d20;transition:opacity .5s}
+#load.done{opacity:0;pointer-events:none}
+#bar{width:min(300px,70vw);height:5px;background:#3a3d42;border-radius:3px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#ffd62e}
+@media(max-width:560px){button{padding:0 9px;font-size:14px}select{padding:0 4px;font-size:14px}nav{gap:6px;padding:0 6px}nav>div{padding:3px}}
+@media(prefers-reduced-motion:reduce){#load{transition:none}}
+</style></head><body>
+<canvas id="view" tabindex="0" aria-label="3D model of Andrey Norvin. Drag to rotate, scroll or pinch to zoom, arrow keys to turn."></canvas>
+<header><h1>Andrey Norvin</h1><p>Triathlete, trying on tri suits</p></header>
+<nav><div id="kits" role="group" aria-label="Kit"></div><span class="break"></span><div id="moves" role="group" aria-label="Movement"></div><div><select id="sport" aria-label="Sport"></select><select id="shot" aria-label="Camera view"></select><select id="light" aria-label="Light"></select><button id="spin" aria-pressed="false">Turn</button></div></nav>
+<div id="note" role="status"></div>
+<div id="load" role="status"><span id="msg">Loading the model</span><div id="bar"><i></i></div></div>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script type="module" src="viewer.js"></script>
+</body></html>
